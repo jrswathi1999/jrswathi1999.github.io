@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swathi Jinka Radhakrishna · Applied AI Engineer</title>
+<meta name="claude:search" content="A personal portfolio website for an applied AI and machine learning engineer. Visitors read about research on patient digital twins, browse project cards filtered by healthcare, finance, agents and data, and see work experience, skills and contact links. Dark editorial look with serif headlines, a portrait photo and metric-led project cards. Also known as a developer portfolio, personal site or online CV.">
+
+<meta name="description" content="Swathi Jinka Radhakrishna: Applied AI / ML engineer building agentic systems, RAG and LLM evaluation, with research on patient digital twins (WiML Workshop @ NeurIPS 2026).">
+<meta property="og:title" content="Swathi Jinka Radhakrishna · Applied AI Engineer">
+<meta property="og:description" content="Agentic systems, RAG and LLM evaluation. Two papers at the WiML Workshop @ NeurIPS 2026 on patient digital twins.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d45'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f6f3ec' text-anchor='middle'%3ESJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ec; --surface:#fffdf8; --ink:#1c1b19; --muted:#5f5b53; --faint:#8f897d;
+    --line:#e3ddd0; --accent:#1f4d45; --accent-soft:#e3ece8; --highlight:#b5562f;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    --max:1080px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#141513; --surface:#1b1d1a; --ink:#ecebe6; --muted:#a8a59c; --faint:#77746c;
+      --line:#2c2f2a; --accent:#7cc0ae; --accent-soft:#1f2c28; --highlight:#e08a62; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-family:var(--serif);font-weight:600;font-size:18px;text-decoration:none}
+  .navlinks{display:flex;gap:22px;font-size:14px}
+  .navlinks a{text-decoration:none;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  @media (max-width:720px){.navlinks a:not(.keep){display:none}}
+
+  /* hero */
+  header.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--highlight);display:inline-block}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6.2vw,72px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 22px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:720px;margin:0 0 32px}
+  .lede strong{color:var(--ink);font-weight:500}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+  .btn:hover{border-color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .hero-grid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+  .portrait{margin:0;position:relative}
+  .portrait img{display:block;width:100%;height:auto;aspect-ratio:900/987;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+  .portrait figcaption{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:10px;letter-spacing:.03em}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.portrait{max-width:240px;order:-1}}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+  .fact{padding:18px 18px 0 0}
+  .fact b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1}
+  .fact span{font-size:13.5px;color:var(--muted)}
+  @media (max-width:720px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+  /* sections */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:36px;align-items:baseline}
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em;margin:0;line-height:1.15}
+  .sec-sub{color:var(--muted);margin:10px 0 0;max-width:640px}
+  .sec-body{margin-left:232px}
+  @media (max-width:860px){.sec-head{grid-template-columns:1fr;gap:6px}.sec-body{margin-left:0}}
+
+  /* research */
+  .papers{display:grid;gap:18px}
+  .paper{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:8px 24px}
+  .venue{font-family:var(--mono);font-size:12px;color:var(--highlight);letter-spacing:.04em;text-transform:uppercase}
+  .paper h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin:6px 0 10px;grid-column:1/-1}
+  .paper p{margin:0;color:var(--muted);grid-column:1/-1}
+  .paper .metrics{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .paper .role{font-size:13px;color:var(--faint);text-align:right}
+  .metric{font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);color:var(--accent);padding:5px 10px;border-radius:6px}
+  .paper .links{grid-column:1/-1;margin-top:12px;font-size:14px}
+  .paper .links a{color:var(--accent);text-decoration:none;font-weight:500}
+  .paper .links a:hover{text-decoration:underline}
+  .theme{margin-top:22px;color:var(--muted);font-size:15px;max-width:720px}
+
+  /* projects */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .filters button{font:500 13.5px var(--sans);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .filters button:hover{color:var(--ink);border-color:var(--faint)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--faint);transform:translateY(-2px)}
+  .card[hidden]{display:none}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .card .kind{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  .dom{font-style:normal;font-weight:500}
+  .dom.health{color:var(--highlight)}
+  .dom.finance{color:var(--accent)}
+  .card .award{font-size:12px;font-weight:600;color:var(--highlight)}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:8px 0 8px;line-height:1.25}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .card .big{display:flex;gap:22px;margin:4px 0 16px;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+  .card .big div b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.1;color:var(--accent)}
+  .card .big div span{font-size:12.5px;color:var(--muted)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+  .tag{font-family:var(--mono);font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;color:var(--muted)}
+  .card .repo{margin-top:16px;font-size:14px;font-weight:500;color:var(--accent);text-decoration:none}
+  .card .repo:hover{text-decoration:underline}
+
+  .more{margin-top:40px}
+  .more h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 6px}
+  .list{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:220px 1fr auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;text-decoration:none}
+  .row:hover .row-name{color:var(--accent)}
+  .row-name{font-weight:600}
+  .row-award{display:block;font-size:12px;font-weight:600;color:var(--highlight);margin-top:3px}
+  .row-desc{color:var(--muted);font-size:15px}
+  .row-arrow{color:var(--faint);font-family:var(--mono)}
+  @media (max-width:760px){.row{grid-template-columns:1fr auto}.row-desc{grid-column:1/-1;grid-row:2}}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:0 0 30px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .job h3{margin:0;font-size:18px;font-weight:600}
+  .job .org{color:var(--muted);grid-column:1}
+  .job .when{font-family:var(--mono);font-size:12.5px;color:var(--faint);grid-column:2;grid-row:1;text-align:right}
+  .job ul{grid-column:1/-1;margin:12px 0 0;padding-left:18px;color:var(--muted)}
+  .job li{margin:5px 0}
+  .job .sub{grid-column:1/-1;margin-top:14px;font-size:14px;font-weight:600}
+  .job .sub span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--faint);margin-left:8px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+  @media (max-width:760px){.skills{grid-template-columns:1fr}}
+  .skills h4{margin:0 0 10px;font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:500}
+  .skills .tags{margin:0}
+  .skills .tag{font-size:12.5px;padding:4px 9px}
+
+  .edu{display:grid;gap:16px}
+  .edu div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .edu b{font-weight:600}
+  .edu span{color:var(--muted)}
+
+  /* contact */
+  .contact{text-align:left}
+  .contact h2{font-size:clamp(32px,4.4vw,48px);max-width:760px}
+  .contact p{color:var(--muted);max-width:620px;font-size:17px}
+  .contact .cta{margin-top:26px}
+  footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+  @media print{nav,.filters{display:none}section,header.hero{padding:24px 0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top">Swathi J. R.</a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="keep" href="assets/Swathi_JR_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="keep" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+   <div class="hero-grid">
+    <div>
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Available January 2027 · Open to remote &amp; on-site, anywhere in the US</div>
+    <h1>Swathi Jinka Radhakrishna.<br>I build AI systems that are <em>measurably right</em>.</h1>
+    <p class="lede">Applied AI engineer working on <strong>agentic systems, RAG and LLM evaluation</strong>, with research on <strong>patient digital twins</strong>: two papers at the WiML Workshop @ NeurIPS 2026. MS in Information Systems at Northeastern, finishing December 2026.</p>
+    <div class="cta">
+      <a class="btn primary" href="assets/Swathi_JR_Resume.pdf" target="_blank" rel="noopener">Download resume ↓</a>
+      <a class="btn" href="mailto:jinkaradhakrishna.s@northeastern.edu">Email me</a>
+      <a class="btn" href="https://github.com/jrswathi1999" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/swathi-jr" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    </div>
+    <figure class="portrait">
+      <img src="assets/swathi.jpg" alt="Swathi Jinka Radhakrishna at Northeastern University, Boston" width="720" height="790">
+      <figcaption>Northeastern University · Boston</figcaption>
+    </figure>
+   </div>
+    <div class="facts">
+      <div class="fact"><b>2</b><span>WiML @ NeurIPS 2026 papers</span></div>
+      <div class="fact"><b>3×</b><span>hackathon winner</span></div>
+      <div class="fact"><b>14</b><span>shipped ML/LLM projects</span></div>
+      <div class="fact"><b>2</b><span>software internships</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · Research</div>
+      <div>
+        <h2>Patient digital twins that hold up</h2>
+        <p class="sec-sub">A twin can fit observed data perfectly and still give the wrong answer for the patient. My research builds the structure in so it doesn't.</p>
+      </div>
+    </div>
+    <div class="sec-body papers">
+      <article class="paper">
+        <div class="venue">WiML Workshop @ NeurIPS 2026</div>
+        <div class="role">Author</div>
+        <h3>PIVOT: Patient Identity via Unified Modal Twin Learning</h3>
+        <p>One shared latent patient across EHR, 12-lead ECG and chest X-ray. Modalities are fused with a Product-of-Experts, trained with a modality-dropout ELBO so it still works when a modality is missing, and kept consistent across views with an InfoNCE loss. Evaluated on Symile-MIMIC (10,000 patients).</p>
+        <div class="metrics">
+          <span class="metric">TSTR AUC 0.652 vs 0.633 real</span>
+          <span class="metric">Privacy AUROC 0.492 (≈ chance)</span>
+          <span class="metric">13.6× consistency gap vs ablations</span>
+        </div>
+        <div class="links"><a href="https://github.com/shivamsinghlive/ModalTwin" target="_blank" rel="noopener">Code on GitHub →</a></div>
+      </article>
+      <article class="paper">
+        <div class="venue">WiML Workshop @ NeurIPS 2026</div>
+        <div class="role">Co-author</div>
+        <h3>A Perfect Fit to the Wrong Answer: The CausalTwin Approach to Correct-by-Construction Patient Twins</h3>
+        <p>Generates patient twins by causal intervention, not curve-fitting. Learns a temporal causal graph from longitudinal EHR-style data, builds a DAG-masked neural structural causal model, and simulates treatments through exact graph surgery and Monte-Carlo g-computation, with uncertainty split into aleatoric and epistemic parts.</p>
+        <div class="metrics">
+          <span class="metric">ATE error 0.19 vs 0.59 (S-learner)</span>
+          <span class="metric">√PEHE 0.85 vs 1.02</span>
+          <span class="metric">18 pytest correctness gates</span>
+        </div>
+        <div class="links"><a href="https://github.com/shivamsinghlive/CausalTwin" target="_blank" rel="noopener">Code on GitHub →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · Projects</div>
+      <div>
+        <h2>Things I've built and measured</h2>
+        <p class="sec-sub">Every project ships with an evaluation: accuracy, cost, latency or false-alarm rate, so quality is a number rather than a feeling.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="health" aria-pressed="false">Healthcare</button>
+        <button type="button" data-filter="finance" aria-pressed="false">Finance</button>
+        <button type="button" data-filter="agents" aria-pressed="false">Agents &amp; LLMs</button>
+        <button type="button" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+      </div>
+
+      <div class="grid" id="project-grid">
+        <article class="card" data-cat="health data">
+          <div class="top"><span class="kind"><i class="dom health">Healthcare</i> · Multimodal digital twins</span><span class="award">WiML @ NeurIPS 2026</span></div>
+          <h3>PIVOT / ModalTwin</h3>
+          <p>One shared latent patient across EHR, 12-lead ECG and chest X-ray, fused with a Product-of-Experts and trained to keep working when a modality is missing.</p>
+          <div class="big">
+            <div><b>0.652</b><span>TSTR AUC vs 0.633 real</span></div>
+            <div><b>10,000</b><span>Symile-MIMIC patients</span></div>
+          </div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Multimodal VAE</span><span class="tag">Variational inference</span><span class="tag">InfoNCE</span></div>
+          <a class="repo" href="https://github.com/shivamsinghlive/ModalTwin" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="health data">
+          <div class="top"><span class="kind"><i class="dom health">Healthcare</i> · Causal patient twins</span><span class="award">WiML @ NeurIPS 2026</span></div>
+          <h3>CausalTwin: A Perfect Fit to the Wrong Answer</h3>
+          <p>Patient twins built by causal intervention: temporal causal discovery, a DAG-masked neural structural causal model, and g-computation rollouts for counterfactual treatment trajectories.</p>
+          <div class="big">
+            <div><b>0.19</b><span>ATE error vs 0.59 S-learner</span></div>
+            <div><b>18</b><span>pytest correctness gates</span></div>
+          </div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Causal discovery</span><span class="tag">Neural SCM</span><span class="tag">g-computation</span></div>
+          <a class="repo" href="https://github.com/shivamsinghlive/CausalTwin" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="health data">
+          <div class="top"><span class="kind"><i class="dom health">Healthcare</i> · Clinical AI fairness</span><span class="award">🏆 1st place, Convergence Hackathon</span></div>
+          <h3>FIDES</h3>
+          <p>Certifies clinical datasets for hidden bias <em>before</em> any model is trained on them, across representation gaps, discriminatory care pathways, phenotype coverage and intersectional insufficiency.</p>
+          <div class="big">
+            <div><b>370,285</b><span>MIMIC-IV admissions</span></div>
+            <div><b>5×</b><span>fewer false alarms vs 4 tools</span></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">pytest</span><span class="tag">CLI</span></div>
+          <a class="repo" href="https://github.com/medguard-guardianai/meddata-guardian" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="agents">
+          <div class="top"><span class="kind">Multi-agent platform</span></div>
+          <h3>TechScopeAI</h3>
+          <p>Six specialised agents, each a containerised service on GCP Cloud Run, sharing a Weaviate RAG layer and one MCP tool server for web, image and USPTO patent search, with automatic GPT-4 ⇄ Gemini failover.</p>
+          <div class="big">
+            <div><b>6</b><span>agents on Cloud Run</span></div>
+            <div><b>6</b><span>knowledge bases (HNSW)</span></div>
+          </div>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React/TS</span><span class="tag">Weaviate</span><span class="tag">MCP</span><span class="tag">PostgreSQL</span></div>
+          <a class="repo" href="https://github.com/BigDataGroup1/TechScopeAI" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="finance agents">
+          <div class="top"><span class="kind"><i class="dom finance">Finance</i> · RAG</span></div>
+          <h3>AURELIA</h3>
+          <p>Ask questions over financial documents and get answers cited back to the source page. Includes an evaluation harness that scores accuracy, citation fidelity, latency and token cost on every change.</p>
+          <div class="big">
+            <div><b>4,000+</b><span>financial pages indexed</span></div>
+            <div><b>$0.0024</b><span>per query, 2–3 s cached</span></div>
+          </div>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">ChromaDB</span><span class="tag">PostgreSQL</span><span class="tag">GCP</span></div>
+          <a class="repo" href="https://github.com/BigDataGroup1/aurelia-financial-rag" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="finance agents data">
+          <div class="top"><span class="kind"><i class="dom finance">Finance</i> · Agentic due diligence</span></div>
+          <h3>Project ORBIT</h3>
+          <p>Daily Airflow ingestion on the Forbes AI 50, Pydantic-validated LLM extraction, and a LangGraph ReAct supervisor exposed via MCP, with human approval gates. RAG vs structured pipeline compared head to head.</p>
+          <div class="big">
+            <div><b>8.17/10</b><span>both approaches, 6 companies</span></div>
+            <div><b>HITL</b><span>approval before agent actions</span></div>
+          </div>
+          <div class="tags"><span class="tag">Airflow</span><span class="tag">LangGraph</span><span class="tag">Qdrant</span><span class="tag">MCP</span><span class="tag">Cloud Run</span></div>
+          <a class="repo" href="https://github.com/BigDataGroup1/orbit-ai50-intelligence" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="health data">
+          <div class="top"><span class="kind"><i class="dom health">Healthcare</i> · Brain-age ML</span><span class="award">🏆 Winner, Keytos Hack 2026</span></div>
+          <h3>NeuroTrail</h3>
+          <p>A brain-health quest app. I trained the brain-age MRI ensemble, shown as a range with a confidence label and a clear not-a-diagnosis note. Includes a local coaching agent on Llama 3.2 3B via Ollama.</p>
+          <div class="big">
+            <div><b>r = 0.96</b><span>brain-age correlation</span></div>
+            <div><b>436</b><span>OASIS MRI scans</span></div>
+          </div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Ollama</span></div>
+          <a class="repo" href="https://github.com/Varsh1009/Keytos-healthcare" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="agents">
+          <div class="top"><span class="kind">LLM-as-judge evaluation</span></div>
+          <h3>Lincoln Historical Divergence</h3>
+          <p>An LLM evaluation system that pulls primary sources from Project Gutenberg and the Library of Congress, extracts five key events, and has an LLM judge score how other authors diverge from Lincoln's accounts, then checks the judge statistically.</p>
+          <div class="big">
+            <div><b>5</b><span>historical events</span></div>
+            <div><b>3</b><span>stages: acquire, extract, judge</span></div>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LLM judge</span><span class="tag">Validation</span></div>
+          <a class="repo" href="https://github.com/jrswathi1999/Lincoln-historical-divergence" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="finance data">
+          <div class="top"><span class="kind"><i class="dom finance">Finance</i> · Econometrics</span></div>
+          <h3>Trade-Inflation</h3>
+          <p>How the mix of imports relates to inflation. OLS and Ridge models separating consumable from non-consumable imports found a one-period lag and nonlinear effects beyond ±10% shocks.</p>
+          <div class="big">
+            <div><b>R² 0.75</b><span>OLS model</span></div>
+            <div><b>8×</b><span>impact of consumable imports</span></div>
+          </div>
+          <div class="tags"><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Regression</span></div>
+          <a class="repo" href="https://github.com/jrswathi1999/TradeAnalysis" target="_blank" rel="noopener">View repo →</a>
+        </article>
+
+        <article class="card" data-cat="finance data agents">
+          <div class="top"><span class="kind"><i class="dom finance">Finance</i> · Document intelligence</span></div>
+          <h3>Project LANTERN</h3>
+          <p>An Airflow pipeline that finds Investor Relations pages for all Dow 30 companies, downloads and validates 10-Q filings with press-release fallbacks, parses them with Docling and extracts metadata with an LLM into GCS.</p>
+          <div class="big">
+            <div><b>30</b><span>Dow Jones companies</span></div>
+            <div><b>End-to-end</b><span>scrape → parse → store</span></div>
+          </div>
+          <div class="tags"><span class="tag">Airflow</span><span class="tag">Selenium</span><span class="tag">Docling</span><span class="tag">Instructor</span><span class="tag">GCS</span></div>
+          <a class="repo" href="https://github.com/BigDataGroup1/dow30-financial-reports" target="_blank" rel="noopener">View repo →</a>
+        </article>
+      </div>
+
+      <div class="more">
+        <h3>More on GitHub</h3>
+        <div class="list">
+          <a class="row" href="https://github.com/shivamsinghlive/narc_reboot/tree/privacy-focus-mcp" target="_blank" rel="noopener">
+            <span class="row-name">Narc</span>
+            <span class="row-desc">Paste a GitHub repo and see which companies the app sends its users' data to, down to the line of code, plus CVEs, tech debt and risky open PRs. Also runs as an MCP server for coding agents. Built at HACK1984.</span>
+            <span class="row-arrow">↗</span>
+          </a>
+          <a class="row" href="https://github.com/rohinimachavolu/StoryForge" target="_blank" rel="noopener">
+            <span class="row-name">StoryForge <span class="row-award">🏆 Winner, SharkHack 2026</span></span>
+            <span class="row-desc">Branching AI fiction in the browser: Llama 3.3 70B (via Groq) writes scenes around your choices, with AI-generated backgrounds, character portraits and mood-driven p5.js visuals.</span>
+            <span class="row-arrow">↗</span>
+          </a>
+          <a class="row" href="https://github.com/BigDataGroup1/report-intelligence" target="_blank" rel="noopener">
+            <span class="row-name">Report Intelligence</span>
+            <span class="row-desc">Parses SEC 10-K/10-Q filings with pdfplumber and Docling, benchmarks against Google Document AI, and cross-checks figures against XBRL. Reproducible with DVC.</span>
+            <span class="row-arrow">↗</span>
+          </a>
+          <a class="row" href="https://github.com/jrswathi1999/BidWave" target="_blank" rel="noopener">
+            <span class="row-name">BidWave</span>
+            <span class="row-desc">Timed-auction marketplace with real-time bidding, outbid notifications, watchlists, and buyer, seller and admin roles.</span>
+            <span class="row-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · Experience</div>
+      <div><h2>Where I've shipped software</h2></div>
+    </div>
+    <div class="sec-body">
+      <div class="job">
+        <h3>Software Engineering Intern</h3>
+        <div class="when">Jan 2026 – Apr 2026</div>
+        <div class="org">IPSER Labs · Remote from Boston, MA</div>
+        <div class="sub">TectraLabs Server <span>Java · Jakarta EE · PostgreSQL · JDBC · Maven · Tomcat</span></div>
+        <ul>
+          <li>Built backend components for a multi-tenant content management system with Java, Jakarta EE servlets and PostgreSQL, including the database schema and the JDBC layer for user authentication and content management.</li>
+          <li>Designed and optimised relational queries for user management, domain configuration and page administration.</li>
+        </ul>
+        <div class="sub">Dhorobha Real Estate Platform <span>React · Node.js · REST APIs · Material UI · Mapbox GL</span></div>
+        <ul>
+          <li>Built a full-stack permit-tracking web app with a React frontend and Node.js backend services, covering REST API integration, session-based authentication and role-based access control.</li>
+          <li>Set up a Node.js proxy server to route API calls between the React frontend and the production REST API, handling request forwarding, CORS and per-environment configuration.</li>
+          <li>Built the UI in Material UI, with map views in Mapbox GL.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Software Developer Intern</h3>
+        <div class="when">Jul 2023 – Jul 2024</div>
+        <div class="org">Airports Authority of India · Project &amp; Research Dept. (ACDM), Air Traffic Control · Mumbai · Government organisation</div>
+        <div class="org" style="grid-column:1/-1;font-size:14px;margin-top:2px">Two terms: Jul – Oct 2023, then resumed Nov 2023 – Jul 2024.</div>
+        <div class="sub">Real-time flight tracking &amp; delay analytics <span>Python · Java · REST APIs · Database · 3D map visualisation</span></div>
+        <ul>
+          <li>Built a real-time flight tracker for Mumbai Airport that polls flight APIs every 5 seconds for position, altitude, ground speed and coordinates, stores them in a database, and renders live 3D flight models on a world map.</li>
+          <li>Scaled ingestion to live data from 50+ airports feeding a monitoring dashboard, with request scheduling tuned to stay under API rate limits without the data going stale.</li>
+          <li>Decoded coded radar and flight-information streams from the airport Ethernet feed, cross-validated them against external flight data, and used the result for daily delay analysis at Mumbai Airport.</li>
+        </ul>
+        <div class="sub">Flight-strip digitisation (computer vision &amp; OCR) <span>YOLOv8 · PyTorch · OCR · GPU</span></div>
+        <ul>
+          <li>Trained a GPU-accelerated text-recognition model that reads flight progress strips and classifies each flight as arriving or departing.</li>
+          <li>Built a YOLOv8 + PyTorch detection and OCR app that digitises handwritten strip entries used by air traffic controllers.</li>
+        </ul>
+        <div class="sub">Perimeter Intrusion Detection System (PIDS) prototype <span>Jetson Nano · Raspberry Pi · Python · Sensors · Wi-Fi</span></div>
+        <ul>
+          <li>Prototyped a "virtual wall" for the airport perimeter: deployed sensors around the boundary and monitored them over a Wi-Fi module for surveillance, detection and tracking.</li>
+          <li>Ran object recognition and tracking on edge devices (NVIDIA Jetson Nano and Raspberry Pi) in Python.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · Skills &amp; Education</div>
+      <div><h2>Toolkit</h2></div>
+    </div>
+    <div class="sec-body">
+      <div class="skills">
+        <div>
+          <h4>AI / ML &amp; LLMs</h4>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">Hugging Face</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">MCP</span><span class="tag">ReAct</span><span class="tag">RAG</span><span class="tag">Multi-agent systems</span><span class="tag">Model evaluation</span><span class="tag">Fairness auditing</span><span class="tag">Causal inference</span><span class="tag">YOLOv8 / OCR</span><span class="tag">Edge CV (Jetson Nano, Raspberry Pi)</span><span class="tag">OpenAI · Gemini · Ollama</span></div>
+        </div>
+        <div>
+          <h4>Vector &amp; Data</h4>
+          <div class="tags"><span class="tag">Weaviate</span><span class="tag">Qdrant</span><span class="tag">ChromaDB</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">SQLite</span><span class="tag">Apache Airflow</span><span class="tag">Pandas</span><span class="tag">DVC</span></div>
+        </div>
+        <div>
+          <h4>Backend &amp; Infra</h4>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Node.js / Express</span><span class="tag">Jakarta EE</span><span class="tag">REST &amp; microservices</span><span class="tag">Docker</span><span class="tag">GCP Cloud Run</span><span class="tag">CI/CD</span><span class="tag">pytest</span></div>
+        </div>
+        <div>
+          <h4>Languages &amp; Frontend</h4>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Material UI</span><span class="tag">Streamlit</span></div>
+        </div>
+      </div>
+      <div class="edu" style="margin-top:44px;padding-top:28px;border-top:1px solid var(--line)">
+        <div><b>Northeastern University, Boston</b><span>MS, Information Systems · Dec 2026</span></div>
+        <div><b>Manipal Institute of Technology, India</b><span>B.Tech, Computer &amp; Communication Engineering · Nov 2022</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-num">05 · Contact</div>
+    <h2 style="margin-top:14px">Hiring for ML, AI or LLM engineering? Let's talk.</h2>
+    <p>I'm looking for full-time roles starting January 2027: ML Engineer, AI/LLM Engineer, Applied Scientist, Data Scientist or Backend AI. Remote or on-site, anywhere in the US.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:jinkaradhakrishna.s@northeastern.edu">jinkaradhakrishna.s@northeastern.edu</a>
+      <a class="btn" href="https://www.linkedin.com/in/swathi-jr" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/jrswathi1999" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Swathi Jinka Radhakrishna</span>
+    <span>Boston, MA</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var buttons = document.querySelectorAll('.filters button');
+    var cards = document.querySelectorAll('#project-grid .card');
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var f = btn.getAttribute('data-filter');
+        buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        cards.forEach(function(c){
+          var cats = c.getAttribute('data-cat').split(' ');
+          c.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
