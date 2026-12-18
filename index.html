@@ -39,7 +39,15 @@
   .navlinks{display:flex;gap:22px;font-size:14px}
   .navlinks a{text-decoration:none;color:var(--muted)}
   .navlinks a:hover{color:var(--ink)}
-  @media (max-width:720px){.navlinks a:not(.keep){display:none}}
+  @media (max-width:720px){
+    nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:6px}
+    .navlinks{width:100%;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+    .navlinks::-webkit-scrollbar{display:none}
+    .navlinks a{white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-weight:500;color:var(--ink);background:var(--surface)}
+    .navlinks a[href="#projects"]{order:-2}
+    .navlinks a[href="#experience"]{order:-1}
+    html{scroll-padding-top:110px}
+  }
 
   /* hero */
   header.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
