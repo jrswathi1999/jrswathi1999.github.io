@@ -437,11 +437,13 @@
           <li>Built backend components for a multi-tenant content management system with Java, Jakarta EE servlets and PostgreSQL, including the database schema and the JDBC layer for user authentication and content management.</li>
           <li>Designed and optimised relational queries for user management, domain configuration and page administration.</li>
         </ul>
-        <div class="sub">Dhorobha Real Estate Platform <span>React · Node.js · REST APIs · Material UI · Mapbox GL</span></div>
+        <div class="sub">Dhorobha Real Estate Platform (AI-assisted permit tracking) <span>React · Node.js · REST APIs · Material UI · Mapbox GL · RAG · LLM integration · JSON Schema</span></div>
         <ul>
-          <li>Built a full-stack permit-tracking web app with a React frontend and Node.js backend services, covering REST API integration, session-based authentication and role-based access control.</li>
-          <li>Set up a Node.js proxy server to route API calls between the React frontend and the production REST API, handling request forwarding, CORS and per-environment configuration.</li>
-          <li>Built the UI in Material UI, with map views in Mapbox GL.</li>
+          <li>Built a full-stack real-estate permit-tracking platform with React, Material UI, Mapbox GL and Node.js backend services integrated with a production REST API.</li>
+          <li>Built an LLM-powered chatbot connected to the Mapbox GL map and Material UI views, letting users query permit status and explore regional activity in natural language.</li>
+          <li>Implemented session-based authentication and RBAC-gated RAG, enforcing role-based metadata filters at retrieval time (both vector search and REST API queries) so unauthorized permit data never enters the LLM context window.</li>
+          <li>Designed a structured-output gateway in Node.js that validates and clamps LLM outputs against strict JSON schemas (allowed filter keys, enums and map bounding boxes) before executing API calls.</li>
+          <li>Engineered a Node.js proxy server managing API forwarding, CORS policies and environment-specific configuration across dev and production.</li>
         </ul>
       </div>
       <div class="job">
